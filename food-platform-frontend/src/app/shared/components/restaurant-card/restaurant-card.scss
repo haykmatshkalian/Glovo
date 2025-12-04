@@ -1,0 +1,172 @@
+.restaurant-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+    .restaurant-image {
+      .cuisine-icon {
+        transform: scale(1.1);
+      }
+    }
+  }
+}
+
+.restaurant-image {
+  position: relative;
+  height: 200px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  .cuisine-icon {
+    font-size: 80px;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  }
+
+  .image-overlay {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #495057;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.restaurant-info {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.restaurant-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.restaurant-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #212529;
+  margin: 0;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff3cd;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #856404;
+  white-space: nowrap;
+
+  .star {
+    font-size: 14px;
+  }
+}
+
+.cuisine-type {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #6c757d;
+  font-weight: 500;
+  margin: 0;
+
+  .cuisine-icon-small {
+    font-size: 16px;
+  }
+}
+
+.address {
+  font-size: 13px;
+  color: #868e96;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.restaurant-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #e9ecef;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+
+  .star-icon {
+    font-size: 14px;
+
+    &.filled {
+      color: #ffc107;
+    }
+
+    &.empty {
+      color: #dee2e6;
+    }
+  }
+}
+
+.delivery-fee {
+  font-size: 13px;
+  font-weight: 600;
+  color: #00a082;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .restaurant-image {
+    height: 160px;
+
+    .cuisine-icon {
+      font-size: 64px;
+    }
+  }
+
+  .restaurant-name {
+    font-size: 16px;
+  }
+
+  .rating {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+}

@@ -1,0 +1,202 @@
+<div class="profile-page">
+  <div class="profile-container">
+
+    @if (isLoading()) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Loading your profile...</p>
+      </div>
+    } @else {
+      <div class="profile-header">
+        <div class="profile-card">
+          <div class="avatar">
+            <span class="avatar-icon">👤</span>
+          </div>
+
+          <div class="customer-info">
+            <h1 class="customer-name">{{ customer()?.name || 'Guest User' }}</h1>
+            <p class="customer-email">📧 Customer ID: {{ customer()?.customerId }}</p>
+            <p class="customer-phone">📱 {{ customer()?.phone }}</p>
+            <p class="customer-address">📍 {{ customer()?.address }}</p>
+            <p class="member-since">
+              Member since {{ formatMemberSince(customer()?.registrationDate || currentDate )}}
+            </p>
+          </div>
+
+          <div class="profile-stats">
+            <div class="stat-card">
+              <span class="stat-icon">📦</span>
+              <div class="stat-info">
+                <p class="stat-value">{{ totalOrders() }}</p>
+                <p class="stat-label">Total Orders</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">💰</span>
+              <div class="stat-info">
+                <p class="stat-value">${{ totalSpent().toFixed(2) }}</p>
+                <p class="stat-label">Total Spent</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="orders-section">
+        <h2 class="section-title">📜 Order History</h2>
+
+        @if (allOrders().length === 0) {
+          <div class="empty-orders">
+            <span class="empty-icon">📦</span>
+            <h3>No orders yet</h3>
+            <p>Start ordering delicious food from our restaurants!</p>
+            <button class="browse-btn" routerLink="/">
+              Browse Restaurants
+            </button>
+          </div>
+        }
+
+        @if (pendingOrders().length > 0) {
+          <div class="order-group">
+            <h3 class="group-title">⏳ Pending Orders</h3>
+            <div class="orders-list">
+              @for (order of pendingOrders(); track order.orderId) {
+                <div class="order-card">
+                  <div class="order-header">
+                    <div class="order-info">
+                      <h4 class="order-restaurant">{{ order.restaurant.restaurantName }}</h4>
+                      <p class="order-date">{{ formatDate(order.orderDate) }}</p>
+                    </div>
+                    <span class="order-status" [ngClass]="getStatusColor(order.status)">
+                      {{ getStatusIcon(order.status) }} {{ order.status }}
+                    </span>
+                  </div>
+
+                  <div class="order-items">
+                    @for (item of order.orderItems; track item.orderItemId) {
+                      <div class="order-item">
+                        <span class="item-name">{{ item.menuItem.itemName }}</span>
+                        <span class="item-quantity">× {{ item.quantity }}</span>
+                      </div>
+                    }
+                  </div>
+
+                  <div class="order-footer">
+                    <span class="order-id">Order #{{ order.orderId }}</span>
+                    <span class="order-total">${{ order.totalAmount.toFixed(2) }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @if (confirmedOrders().length > 0) {
+          <div class="order-group">
+            <h3 class="group-title">✓ Confirmed Orders</h3>
+            <div class="orders-list">
+              @for (order of confirmedOrders(); track order.orderId) {
+                <div class="order-card">
+                  <div class="order-header">
+                    <div class="order-info">
+                      <h4 class="order-restaurant">{{ order.restaurant.restaurantName }}</h4>
+                      <p class="order-date">{{ formatDate(order.orderDate) }}</p>
+                    </div>
+                    <span class="order-status" [ngClass]="getStatusColor(order.status)">
+                      {{ getStatusIcon(order.status) }} {{ order.status }}
+                    </span>
+                  </div>
+
+                  <div class="order-items">
+                    @for (item of order.orderItems; track item.orderItemId) {
+                      <div class="order-item">
+                        <span class="item-name">{{ item.menuItem.itemName }}</span>
+                        <span class="item-quantity">× {{ item.quantity }}</span>
+                      </div>
+                    }
+                  </div>
+
+                  <div class="order-footer">
+                    <span class="order-id">Order #{{ order.orderId }}</span>
+                    <span class="order-total">${{ order.totalAmount.toFixed(2) }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @if (preparingOrders().length > 0) {
+          <div class="order-group">
+            <h3 class="group-title">👨‍🍳 Preparing Orders</h3>
+            <div class="orders-list">
+              @for (order of preparingOrders(); track order.orderId) {
+                <div class="order-card">
+                  <div class="order-header">
+                    <div class="order-info">
+                      <h4 class="order-restaurant">{{ order.restaurant.restaurantName }}</h4>
+                      <p class="order-date">{{ formatDate(order.orderDate) }}</p>
+                    </div>
+                    <span class="order-status" [ngClass]="getStatusColor(order.status)">
+                      {{ getStatusIcon(order.status) }} {{ order.status }}
+                    </span>
+                  </div>
+
+                  <div class="order-items">
+                    @for (item of order.orderItems; track item.orderItemId) {
+                      <div class="order-item">
+                        <span class="item-name">{{ item.menuItem.itemName }}</span>
+                        <span class="item-quantity">× {{ item.quantity }}</span>
+                      </div>
+                    }
+                  </div>
+
+                  <div class="order-footer">
+                    <span class="order-id">Order #{{ order.orderId }}</span>
+                    <span class="order-total">${{ order.totalAmount.toFixed(2) }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @if (deliveredOrders().length > 0) {
+          <div class="order-group">
+            <h3 class="group-title">✅ Delivered Orders</h3>
+            <div class="orders-list">
+              @for (order of deliveredOrders(); track order.orderId) {
+                <div class="order-card delivered">
+                  <div class="order-header">
+                    <div class="order-info">
+                      <h4 class="order-restaurant">{{ order.restaurant.restaurantName }}</h4>
+                      <p class="order-date">{{ formatDate(order.orderDate) }}</p>
+                    </div>
+                    <span class="order-status" [ngClass]="getStatusColor(order.status)">
+                      {{ getStatusIcon(order.status) }} {{ order.status }}
+                    </span>
+                  </div>
+
+                  <div class="order-items">
+                    @for (item of order.orderItems; track item.orderItemId) {
+                      <div class="order-item">
+                        <span class="item-name">{{ item.menuItem.itemName }}</span>
+                        <span class="item-quantity">× {{ item.quantity }}</span>
+                      </div>
+                    }
+                  </div>
+
+                  <div class="order-footer">
+                    <span class="order-id">Order #{{ order.orderId }}</span>
+                    <span class="order-total">${{ order.totalAmount.toFixed(2) }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

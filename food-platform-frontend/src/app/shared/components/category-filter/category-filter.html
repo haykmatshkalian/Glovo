@@ -1,0 +1,27 @@
+<div class="category-filter">
+  <div class="category-scroll">
+    <button
+      class="category-item"
+      [class.active]="!selectedCategory()"
+      (click)="clearSelection()"
+    >
+      <div class="category-circle">
+        <span class="category-icon">🍽️</span>
+      </div>
+      <span class="category-name">All</span>
+    </button>
+
+    @for (category of categories(); track category.categoryId) {
+      <button
+        class="category-item"
+        [class.active]="selectedCategory()?.categoryId === category.categoryId"
+        (click)="selectCategory(category)"
+      >
+        <div class="category-circle">
+          <span class="category-icon">{{ getCategoryIcon(category.categoryName) }}</span>
+        </div>
+        <span class="category-name">{{ formatCategoryName(category.categoryName) }}</span>
+      </button>
+    }
+  </div>
+</div>

@@ -1,0 +1,65 @@
+<div class="menu-item-card" [class.unavailable]="menuItem() && !menuItem().isAvailable">
+  <div class="item-image">
+    <span class="category-icon">{{ getCategoryIcon(menuItem().category.categoryName) }}</span>
+
+    <div class="badges">
+      @if (menuItem().isVegetarian) {
+        <span class="badge vegetarian">🌱 Veg</span>
+      }
+      @if (!menuItem().isAvailable) {
+        <span class="badge unavailable-badge">Unavailable</span>
+      }
+    </div>
+  </div>
+
+  <div class="item-info">
+    <div class="item-header">
+      <h4 class="item-name">{{ menuItem().itemName }}</h4>
+      <span class="item-price">{{ getFormattedPrice() }}</span>
+    </div>
+
+    <p class="item-description">{{ menuItem().description }}</p>
+
+    <div class="item-meta">
+      @if (menuItem().averageRating && menuItem().averageRating > 0) {
+        <div class="rating">
+          <div class="stars">
+            @for (star of getStars().full; track $index) {
+              <span class="star filled">⭐</span>
+            }
+            @if (getStars().half) {
+              <span class="star half">⭐</span>
+            }
+            @for (star of getStars().empty; track $index) {
+              <span class="star empty">☆</span>
+            }
+          </div>
+          <span class="rating-text">
+            {{ menuItem().averageRating?.toFixed(1) }}
+            ({{ menuItem().ratingCount }})
+          </span>
+        </div>
+      }
+
+      <span class="category-badge">
+        {{ getCategoryIcon(menuItem().category.categoryName) }}
+        {{ menuItem().category.categoryName }}
+      </span>
+    </div>
+
+    <button
+      class="add-to-cart-btn"
+      [disabled]="!menuItem().isAvailable"
+      (click)="addToCart($event)"
+    >
+      @if (isInCart()) {
+        <span class="in-cart">✓ In Cart ({{ getCartQuantity() }})</span>
+      } @else {
+        <span class="add-text">
+          <span class="plus-icon">+</span>
+          Add to Cart
+        </span>
+      }
+    </button>
+  </div>
+</div>

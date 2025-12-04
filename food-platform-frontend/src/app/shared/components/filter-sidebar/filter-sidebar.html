@@ -1,0 +1,77 @@
+<div class="filter-sidebar">
+  <div class="filter-header">
+    <h3 class="filter-title">Filters</h3>
+    @if (hasActiveFilters()) {
+      <button class="clear-all" (click)="clearAllFilters()">
+        Clear All
+      </button>
+    }
+  </div>
+
+<!--  Stars-->
+  @if(!hideStarFilter()){
+    <div class="filter-section">
+    <h4 class="filter-section-title">⭐ Rating</h4>
+    <div class="filter-options">
+      @for (rating of ratingOptions; track rating) {
+        <button
+          class="filter-option"
+          [class.active]="selectedRating() === rating"
+          (click)="selectRating(rating)"
+        >
+          <span class="stars">
+            @for (star of getStars(rating); track $index) {
+              <span class="star">⭐</span>
+            }
+          </span>
+          <span class="rating-text">{{ rating }}+ stars</span>
+        </button>
+      }
+    </div>
+  </div>
+  }
+<!--  Price-->
+  @if(!hidePriceFilter()){
+    <div class="filter-section">
+    <h4 class="filter-section-title">💰 Price Range</h4>
+    <div class="filter-options">
+      @for (range of priceRanges; track range.value) {
+        <button
+          class="filter-option price-option"
+          [class.active]="selectedPriceRange() === range.value"
+          (click)="selectPriceRange(range.value)"
+        >
+          <span class="price-label">{{ range.label }}</span>
+          <span class="price-range">${{ range.min }}-${{ range.max }}</span>
+        </button>
+      }
+    </div>
+  </div>
+  }
+<!--  Options-->
+  @if(!hideOptionsFilter()){
+    <div class="filter-section">
+    <h4 class="filter-section-title">🥗 Options</h4>
+    <div class="filter-options">
+      <label class="checkbox-option">
+        <input
+          type="checkbox"
+          [checked]="isVegetarianOnly()"
+          (change)="toggleVegetarian()"
+        />
+        <span class="checkbox-label">Vegetarian Only</span>
+      </label>
+
+<!--      <label class="checkbox-option">-->
+<!--        <input-->
+<!--          type="checkbox"-->
+<!--          [checked]="isAvailableOnly()"-->
+<!--          (change)="toggleAvailable()"-->
+<!--        />-->
+<!--        <span class="checkbox-label">Available Now</span>-->
+<!--      </label>-->
+    </div>
+  </div>
+  }
+
+</div>

@@ -1,0 +1,38 @@
+<div class="restaurant-card" (click)="openRestaurant()">
+  <div class="restaurant-image">
+    <span class="cuisine-icon">{{ getCuisineIcon(restaurant().cuisineType) }}</span>
+    <div class="image-overlay">
+      <span class="delivery-time">⏱️ 25-35 min</span>
+    </div>
+  </div>
+
+  <div class="restaurant-info">
+    <div class="restaurant-header">
+      <h3 class="restaurant-name">{{ restaurant().restaurantName }}</h3>
+      <div class="rating">
+        <span class="rating-value">{{ restaurant().rating || 0 }}</span>
+        <span class="star">⭐</span>
+      </div>
+    </div>
+
+    <p class="cuisine-type">
+      <span class="cuisine-icon-small">{{ getCuisineIcon(restaurant().cuisineType) }}</span>
+      {{ restaurant().cuisineType }}
+    </p>
+
+    <p class="address">📍 {{ restaurant().restaurantAddress }}</p>
+
+    <div class="restaurant-footer">
+      <div class="stars">
+        @for (star of getStars().full; track $index) {
+          <span class="star-icon filled">⭐</span>
+        }
+        @for (star of getStars().empty; track $index) {
+          <span class="star-icon empty">☆</span>
+        }
+      </div>
+
+      <span class="delivery-fee">{{ getDeliveryFeeText() }}</span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,110 @@
+<div class="restaurant-detail-page">
+  @if (isLoading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading menu...</p>
+    </div>
+  } @else if (restaurant()) {
+    <div class="restaurant-header">
+      <button class="back-button" (click)="goBack()">
+        ← Back to Restaurants
+      </button>
+
+      <div class="restaurant-info-banner">
+        <div class="restaurant-icon">
+          {{ getCuisineIcon(restaurant()!.cuisineType) }}
+        </div>
+
+        <div class="restaurant-details">
+          <h1 class="restaurant-name">{{ restaurant()!.restaurantName }}</h1>
+
+          <div class="restaurant-meta">
+            <span class="cuisine">
+              {{ getCuisineIcon(restaurant()!.cuisineType) }}
+              {{ restaurant()!.cuisineType }}
+            </span>
+
+            <span class="rating">
+              {{ restaurant()!.rating || 0 }} ⭐
+            </span>
+
+            <span class="address">
+              📍 {{ restaurant()!.restaurantAddress }}
+            </span>
+
+            <span class="delivery-fee">
+              🚚 ${{ restaurant()!.deliveryFee?.toFixed(2) }} delivery
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <app-category-filter
+      [categories]="categories()"
+      (categorySelected)="onCategorySelected($event)"
+    />
+
+    <div class="menu-content">
+      <div class="menu-items-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            @if (selectedCategory()) {
+              {{ selectedCategory()!.categoryName }} Items
+            } @else {
+              All Menu Items
+            }
+          </h2>
+          <p class="results-count">
+            {{ filteredMenuItems().length }} items available
+          </p>
+        </div>
+
+        @if (filteredMenuItems().length === 0) {
+          <div class="empty-state">
+            <span class="empty-icon">🍽️</span>
+            <h3>No items found</h3>
+            <p>Try selecting a different category or adjusting filters</p>
+          </div>
+        }
+
+        @else {
+          <div class="menu-grid">
+            @for (item of filteredMenuItems(); track item.itemId) {
+              <app-menu-item-card
+                [menuItem]="item"
+                (itemAdded)="onItemAdded($event)"
+              />
+            }
+          </div>
+        }
+      </div>
+
+      <aside class="filters-section">
+        <app-filter-sidebar
+          [hideStarFilter] = "false"
+          [hidePriceFilter] = "false"
+          [hideOptionsFilter] = "false"
+          (filtersChanged)="onFiltersChanged($event)"
+        />
+      </aside>
+    </div>
+
+    @if (cartService.totalItems() > 0) {
+      <div class="cart-summary">
+        <div class="cart-summary-content">
+          <div class="cart-info">
+            <span class="cart-icon">🛒</span>
+            <div class="cart-details">
+              <p class="cart-items">{{ cartService.totalItems() }} items</p>
+              <p class="cart-total">${{ cartService.totalPrice().toFixed(2) }}</p>
+            </div>
+          </div>
+          <button class="view-cart-btn" routerLink="/cart">
+            View Cart →
+          </button>
+        </div>
+      </div>
+    }
+  }
+</div>

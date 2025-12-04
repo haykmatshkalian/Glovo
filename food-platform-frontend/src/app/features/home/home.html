@@ -1,0 +1,51 @@
+<div class="home-page">
+  <div class="home-content">
+    <div class="restaurants-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          @if (searchQuery()) {
+            Search results for "{{ searchQuery() }}"
+          } @else {
+            All Restaurants
+          }
+        </h2>
+        <p class="results-count">{{ filteredRestaurants().length }} restaurants found</p>
+      </div>
+
+      @if (isLoading()) {
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Loading restaurants...</p>
+        </div>
+      }
+
+      @else if (filteredRestaurants().length === 0) {
+        <div class="empty-state">
+          <span class="empty-icon">🔍</span>
+          <h3>No restaurants found</h3>
+          <p>Try adjusting your filters or search query</p>
+        </div>
+      }
+
+      @else {
+        <div class="restaurants-grid">
+          @for (restaurant of filteredRestaurants(); track restaurant.restaurantId) {
+            <app-restaurant-card
+              [restaurant]="restaurant"
+              (restaurantClicked)="onRestaurantClicked($event)"
+            />
+          }
+        </div>
+      }
+    </div>
+
+    <aside class="filters-section">
+      <app-filter-sidebar
+        [hideStarFilter] = "false"
+        [hidePriceFilter] = "true"
+        [hideOptionsFilter] = "true"
+        (filtersChanged)="onFiltersChanged($event)"
+      />
+    </aside>
+  </div>
+</div>

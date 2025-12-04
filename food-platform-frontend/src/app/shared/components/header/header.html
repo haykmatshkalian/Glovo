@@ -1,0 +1,42 @@
+<header class="header">
+  <div class="header-container">
+    <div class="logo" (click)="goToHome()">
+      <span class="logo-icon">🍔</span>
+      <span class="logo-text">Food Platform</span>
+    </div>
+
+    <div class="search-container">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search for dishes, restaurants..."
+          [value]="searchQuery()"
+          (input)="onSearchInput($event)"
+          (keyup.enter)="onSearch()"
+        />
+        @if (searchQuery()) {
+          <button class="clear-search" (click)="clearSearch()">
+            ✕
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="action-btn cart-btn" (click)="goToCart()">
+        <span class="cart-icon">🛒</span>
+        @if (cartService.totalItems() > 0) {
+          <span class="cart-badge">{{ cartService.totalItems() }}</span>
+        }
+        <span class="action-text">Cart</span>
+      </button>
+
+      <button class="action-btn profile-btn" (click)="goToProfile()">
+        <span class="profile-icon">👤</span>
+        <span class="action-text">Profile</span>
+      </button>
+    </div>
+  </div>
+</header>

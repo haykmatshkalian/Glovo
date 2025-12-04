@@ -1,0 +1,130 @@
+<div class="cart-page">
+  <div class="cart-container">
+    <div class="page-header">
+      <h1 class="page-title">🛒 Shopping Cart</h1>
+      @if (cartItems().length > 0) {
+        <button class="clear-cart-btn" (click)="clearCart()">
+          Clear Cart
+        </button>
+      }
+    </div>
+
+    @if (cartItems().length === 0) {
+      <div class="empty-cart">
+        <span class="empty-icon">🛒</span>
+        <h2>Your cart is empty</h2>
+        <p>Add some delicious items from our restaurants!</p>
+        <button class="browse-btn" routerLink="/">
+          Browse Restaurants
+        </button>
+      </div>
+    }
+
+    @else {
+      <div class="cart-content">
+        <div class="cart-items-section">
+          <div class="restaurant-info-card">
+            <h3 class="restaurant-name">{{ restaurantName() }}</h3>
+            <button class="continue-shopping" (click)="continueShopping()">
+              + Add more items
+            </button>
+          </div>
+
+          <div class="cart-items-list">
+            @for (item of cartItems(); track item.menuItem.itemId) {
+              <div class="cart-item">
+                <div class="item-image">
+                  <span class="category-icon">
+                    {{ getCategoryIcon(item.menuItem.category.categoryName) }}
+                  </span>
+                </div>
+
+                <div class="item-details">
+                  <h4 class="item-name">{{ item.menuItem.itemName }}</h4>
+                  <p class="item-category">
+                    {{ getCategoryIcon(item.menuItem.category.categoryName) }}
+                    {{ item.menuItem.category.categoryName }}
+                  </p>
+                  <p class="item-price">${{ item.menuItem.price.toFixed(2) }} each</p>
+
+                  @if (item.menuItem.isVegetarian) {
+                    <span class="veg-badge">🌱 Vegetarian</span>
+                  }
+                </div>
+
+                <div class="quantity-controls">
+                  <button
+                    class="quantity-btn decrease"
+                    (click)="decreaseQuantity(item)"
+                    [disabled]="item.quantity <= 1"
+                  >
+                    −
+                  </button>
+                  <span class="quantity">{{ item.quantity }}</span>
+                  <button
+                    class="quantity-btn increase"
+                    (click)="increaseQuantity(item)"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <div class="item-total">
+                  <p class="total-price">
+                    ${{ (item.menuItem.price * item.quantity).toFixed(2) }}
+                  </p>
+                  <button
+                    class="remove-btn"
+                    (click)="removeItem(item)"
+                    title="Remove item"
+                  >
+                    🗑️
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="order-summary-section">
+          <div class="order-summary">
+            <h3 class="summary-title">Order Summary</h3>
+
+            <div class="summary-details">
+              <div class="summary-row">
+                <span class="label">Items ({{ totalItems() }})</span>
+                <span class="value">${{ totalPrice().toFixed(2) }}</span>
+              </div>
+
+              <div class="summary-row">
+                <span class="label">Delivery Fee</span>
+                <span class="value">${{ deliveryFee()?.toFixed(2) || '0.00' }}</span>
+              </div>
+
+              <div class="summary-divider"></div>
+
+              <div class="summary-row total">
+                <span class="label">Total</span>
+                <span class="value">${{ finalTotal().toFixed(2) }}</span>
+              </div>
+            </div>
+
+            <button
+              class="checkout-btn"
+              (click)="proceedToCheckout()"
+            >
+              Proceed to Checkout
+            </button>
+
+            <button
+              class="continue-link"
+              (click)="continueShopping()"
+            >
+              ← Continue Shopping
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

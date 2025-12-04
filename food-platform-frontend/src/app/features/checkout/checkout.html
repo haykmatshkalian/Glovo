@@ -1,0 +1,126 @@
+<div class="checkout-page">
+  <div class="checkout-container">
+
+    @if (orderPlaced()) {
+      <div class="order-success">
+        <div class="success-icon">✅</div>
+        <h1>Order Placed Successfully!</h1>
+        <p class="order-number">Order #{{ orderId() }}</p>
+        <p class="success-message">
+          Your order from <strong>{{ restaurantName() }}</strong> has been confirmed.
+        </p>
+        <p class="redirect-message">Redirecting to your profile...</p>
+
+        <button class="view-orders-btn" routerLink="/profile">
+          View My Orders
+        </button>
+      </div>
+    }
+
+    @else {
+      <div class="page-header">
+        <button class="back-btn" (click)="goBackToCart()">
+          ← Back to Cart
+        </button>
+        <h1 class="page-title">Checkout</h1>
+      </div>
+
+      <div class="checkout-content">
+        <div class="checkout-left">
+          <div class="section-card">
+            <h2 class="section-title">👤 Delivery Information</h2>
+
+            @if (customer()) {
+              <div class="customer-info">
+                <div class="info-row">
+                  <span class="label">Name:</span>
+                  <span class="value">{{ customer()!.name }}</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Phone:</span>
+                  <span class="value">{{ customer()!.phone }}</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Address:</span>
+                  <span class="value">{{ customer()!.address }}</span>
+                </div>
+              </div>
+            } @else {
+              <div class="loading-customer">
+                <div class="spinner"></div>
+                <p>Loading customer information...</p>
+              </div>
+            }
+          </div>
+
+          <div class="section-card">
+            <h2 class="section-title">🛒 Order Items</h2>
+
+            <div class="order-items">
+              @for (item of cartItems(); track item.menuItem.itemId) {
+                <div class="order-item">
+                  <div class="item-info">
+                    <span class="item-name">{{ item.menuItem.itemName }}</span>
+                    <span class="item-quantity">× {{ item.quantity }}</span>
+                  </div>
+                  <span class="item-price">
+                    ${{ (item.menuItem.price * item.quantity).toFixed(2) }}
+                  </span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-right">
+          <div class="summary-card">
+            <h2 class="summary-title">Order Summary</h2>
+
+            <div class="summary-details">
+              <div class="summary-row">
+                <span class="label">Restaurant:</span>
+                <span class="value">{{ restaurantName() }}</span>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="summary-row">
+                <span class="label">Subtotal:</span>
+                <span class="value">${{ totalPrice().toFixed(2) }}</span>
+              </div>
+
+              <div class="summary-row">
+                <span class="label">Delivery Fee:</span>
+                <span class="value">${{ deliveryFee()?.toFixed(2) || '0.00' }}</span>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="summary-row total">
+                <span class="label">Total:</span>
+                <span class="value">${{ finalTotal().toFixed(2) }}</span>
+              </div>
+            </div>
+
+            <button
+              class="place-order-btn"
+              [disabled]="isProcessing() || !customer()"
+              (click)="placeOrder()"
+            >
+              @if (isProcessing()) {
+                <span class="btn-spinner"></span>
+                Processing...
+              } @else {
+                Place Order
+              }
+            </button>
+
+            <p class="payment-note">
+              💳 Payment on delivery
+            </p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
